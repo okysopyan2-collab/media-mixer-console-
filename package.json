@@ -1,0 +1,15 @@
+{
+  "name": "media-mixer-console-6ch",
+  "version": "1.0.0",
+  "description": "6-Channel Media Mixer Console Android APK",
+  "scripts": {
+    "cap:init": "npx cap init \"6-CH Mixer Console\" \"com.oky.mixerconsole6ch\" --web-dir=www",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  }
+}
