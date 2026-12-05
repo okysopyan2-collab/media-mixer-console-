@@ -35,19 +35,22 @@ jobs:
 
       - name: Ensure media & storage permissions in AndroidManifest.xml
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           from pathlib import Path
+
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           content = manifest.read_text(encoding="utf-8")
-          perms = """
-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-          """.strip()
-          if "<uses-permission android:name=\"android.permission.WAKE_LOCK\"" not in content:
-              content = content.replace("<application", perms + "\n\n    <application", 1)
-          manifest.write_text(content, encoding="utf-8")
-          '
+
+          perms = (
+              '    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />\n'
+              '    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n'
+              '    <uses-permission android:name="android.permission.WAKE_LOCK" />\n'
+          )
+
+          if 'android:name="android.permission.WAKE_LOCK"' not in content:
+              content = content.replace("<application", perms + "\n    <application", 1)
+              manifest.write_text(content, encoding="utf-8")
+          EOF
 
       - name: Build Debug APK
         run: |
